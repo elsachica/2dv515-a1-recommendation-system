@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movie Recommendation System</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2em; }
+    #result { margin-top: 2em; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+  <h1>Movie Recommendation System</h1>
+  <form id="recommendationForm">
+    <label for="username">Enter your name:</label>
+    <input type="text" id="username" name="username" required>
+    <button type="submit">Get Recommendations</button>
+  </form>
+
+  <div id="result" style="display:none"></div>
+
+  <script src="/index.js"></script>
