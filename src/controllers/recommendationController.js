@@ -85,6 +85,46 @@ export class RecommendationController {
   }
 
   /**
+   * Calculates weighted movie recommendations for a user based on similarity to other users.
+   *
+   * @param {object} users - All users and their ratings.
+   * @param {string} username - The target user.
+   * @returns {Array<object>} A list of weighted recommended movies.
+   */
+  getWeightedRecommendations (users, username) {
+    const userRatings = users[username]
+    const allMovies = new Set(Object.values(users).flatMap(user => Object.keys(user)))
+    const recommendations = []
+
+    for (const movie of allMovies) {
+      if (movie in userRatings) continue
+
+      let weightedSum = 0
+      let similaritySum = 0
+
+      for (const otherUser in users) {
+        if (otherUser === username) continue
+        const otherRatings = users[otherUser]
+        if (movie in otherRatings) {
+          const similarity = calculateEuclideanDistance(userRatings, otherRatings)
+          weightedSum += similarity * otherRatings[movie]
+          similaritySum += similarity
+        }
+      }
+
+      if (similaritySum > 0) {
+        recommendations.push({
+          movie,
+          weightedScore: (weightedSum / similaritySum).toFixed(4)
+        })
+      }
+    }
+
+    recommendations.sort((a, b) => b.weightedScore - a.weightedScore)
+    return recommendations
+  }
+
+  /**
    * Handles the HTTP request to get movie recommendations for a user.
    *
    * @param {object} req - Express request object.
@@ -107,10 +147,9 @@ export class RecommendationController {
       }
 
       const closestUser = this.findClosestUser(users, username)
-      const recommendations = this.getRecommendationsFromUsers(
+      const recommendations = this.getWeightedRecommendations(
         users,
-        username,
-        closestUser
+        username
       )
 
       res.json({

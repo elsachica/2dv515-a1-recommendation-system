@@ -9,7 +9,6 @@ document.getElementById('recommendationForm').addEventListener('submit', async f
   try {
     const response = await fetch(`/api/recommendations/${encodeURIComponent(username)}`)
     const data = await response.json()
-    console.log('detta är data', data)
 
     if (response.ok) {
       resultDiv.innerHTML = `
@@ -17,8 +16,8 @@ document.getElementById('recommendationForm').addEventListener('submit', async f
         <p>Most similar user: <strong>${data.closestUser}</strong></p>
         <p>Recommended movies:</p>
         <ul>
-          ${data.recommendations.length
-            ? data.recommendations.map(rec => `<li>${rec.movie} (rating: ${rec.rating})</li>`).join('')
+          ${data.recommendations.slice(0, 3).length
+            ? data.recommendations.slice(0, 3).map(rec => `<li>${rec.movie} (score: ${rec.weightedScore})</li>`).join('')
             : '<li>No recommendations found.</li>'}
         </ul>
       `

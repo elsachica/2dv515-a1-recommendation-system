@@ -22,5 +22,5 @@ export function calculateEuclideanDistance (ratingsA, ratingsB) {
     return Infinity
   }
 
-  return Math.sqrt(sumSquares)
+  return 1 / (1 + sumSquares)
 }

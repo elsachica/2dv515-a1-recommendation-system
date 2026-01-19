@@ -1,36 +1,39 @@
 # Movie Recommendation System
 
-## How to use
+A Node.js web application that recommends movies based on user similarity using **Euclidean distance** and collaborative filtering.
 
-1. **Convert CSV to JSON**
+## Features
+
+- Find movies you may like based on similar users
+- REST API with JSON responses
+- Web interface to search for recommendations
+- Support for large datasets
+
+## Quick Start
+
+1. **Prepare data**
    ```bash
    node src/data/convertCsvToJson.js
    ```
-   This creates or updates `src/data/movies.json` from your CSV files.
 
-2. **Start the server**
+2. **Start server**
    ```bash
    npm run dev
    ```
-   The server will start and show:  
-   `Server running on http://localhost:3002`
+   Server runs on `http://localhost:3002`
 
-3. **Open in browser**
-   Go to [http://localhost:3002](http://localhost:3002)
+3. **Get recommendations**
+   Enter a username: Andy, Isabel, John, Angela, Will, Alicia, Billy, or Rachel
 
-4. **Get recommendations**
-   Enter any of these names to get movie recommendations:
-   ```
-   Andy
-   Isabel
-   John
-   Angela
-   Will
-   Alicia
-   Billy
-   Rachel
-   ```
+## How It Works
 
-## Description
+1. User enters their name in the web interface
+2. Server finds the most similar user using Euclidean distance
+3. Recommends top 3 movies from that user
+4. Results display on the page
 
-This service finds the most similar user and recommends movies they have rated,
+## Tech Stack
+
+- Node.js + Express
+- EJS templates
+- Euclidean distance algorithm
